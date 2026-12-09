@@ -1,23 +1,37 @@
-<div class="auth-container">
-    <h2>Crie sua conta:</h2>
+<div class="col-md-8 col-lg-5 mx-auto">
+    <h2 class="auth-title mb-4">Crie sua conta:</h2>
+
     <form action="/register" method="POST">
-        <div class="form-control">
-            <label for="name">Nome:</label>
-            <input type="text" name="name" placeholder="Digite o seu nome" required>
+        <div class="mb-3">
+            <i class="bi bi-person home-icon"></i>
+            <label for="name" class="form-label fw-bold">Nome:</label>
+            <input type="text" class="form-control" id="name" name="name"
+                   placeholder="Digite o seu nome" required>
         </div>
-        <div class="form-control">
-            <label for="email">E-mail:</label>
-            <input type="text" name="email" placeholder="Digite o seu e-mail" required>
+
+        <div class="mb-3">
+            <i class="bi bi-envelope home-icon"></i>
+            <label for="email" class="form-label fw-bold">E-mail:</label>
+            <input type="email" class="form-control" id="email" name="email"
+                   placeholder="Digite o seu e-mail" required>
         </div>
-        <div class="form-control">
-            <label for="password">Senha:</label>
-            <input type="password" name="password" placeholder="Digite a sua senha" required>
+
+        <div class="mb-3">
+            <i class="bi bi-lock home-icon"></i>
+            <label for="password" class="form-label fw-bold">Senha:</label>
+            <input type="password" class="form-control" id="password" name="password"
+                   placeholder="Digite a sua senha" required>
         </div>
-        <div class="form-control">
-            <label for="confirmpassword">Confirmação de senha:</label>
-            <input type="password" name="confirmpassword" placeholder="Confirme a sua senha" required>
+
+        <div class="mb-3">
+            <i class="bi bi-lock home-icon"></i>
+            <label for="confirmpassword" class="form-label fw-bold">Confirmação de senha:</label>
+            <input type="password" class="form-control" id="confirmpassword" name="confirmpassword"
+                   placeholder="Confirme a sua senha" required>
         </div>
-        <input type="submit" value="Cadastrar">
+
+        <button type="submit" class="btn btn-brand mb-3">Cadastrar</button>
+
         <p>Já tem conta? <a href="/login">Fazer Login</a></p>
     </form>
 </div>

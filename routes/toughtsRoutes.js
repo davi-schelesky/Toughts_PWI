@@ -11,6 +11,6 @@ router.post('/add', checkAuth, ToughtController.createToughtPost);
 router.post('/remove', checkAuth, ToughtController.removeTought);
 router.get('/edit/:id', checkAuth, ToughtController.updateTought);
 router.post('/edit', checkAuth, ToughtController.updateToughtPost);
-router.get('/', ToughtController.showToughts);
+router.get('/', checkAuth, ToughtController.showToughts);
 
 module.exports = router;

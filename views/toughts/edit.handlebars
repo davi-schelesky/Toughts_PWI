@@ -1,12 +1,19 @@
-<div class="tought-form-container">
-    <a href="/toughts/dashboard">Voltar</a>
-    <h1>Editando um pensamento:</h1>
+<div class="col-md-8 col-lg-5 mx-auto">
+    <a href="/toughts/dashboard" class="d-inline-block mb-3">
+        <i class="bi bi-arrow-left me-1"></i>Voltar
+    </a>
+
+    <h1 class="auth-title h2 mb-4">Editando um pensamento:</h1>
+
     <form action="/toughts/edit" method="POST">
         <input type="hidden" name="id" value="{{tought.id}}">
-        <div class="form-control">
-            <label for="title">Pensamento:</label>
-            <input type="text" name="title" value="{{tought.title}}">
+
+        <div class="mb-3">
+            <label for="title" class="form-label fw-bold">Pensamento:</label>
+            <input type="text" class="form-control" id="title" name="title"
+                   value="{{tought.title}}" required>
         </div>
-        <input type="submit" value="Editar Pensamento">
+
+        <button type="submit" class="btn btn-brand">Editar Pensamento</button>
     </form>
 </div>

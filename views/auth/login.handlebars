@@ -1,15 +1,23 @@
-<div class="auth-container">
-    <h2>Entrar:</h2>
+<div class="col-md-8 col-lg-5 mx-auto">
+    <h2 class="auth-title mb-4">Entrar:</h2>
+
     <form action="/login" method="POST">
-        <div class="form-control">
-            <label for="email">E-mail:</label>
-            <input type="email" name="email" placeholder="Digite o seu e-mail">
+        <div class="mb-3">
+            <i class="bi bi-person home-icon"></i>
+            <label for="email" class="form-label fw-bold">E-mail:</label>
+            <input type="email" class="form-control" id="email" name="email"
+                   placeholder="Digite o seu e-mail" required>
         </div>
-        <div class="form-control">
-            <label for="password">Senha:</label>
-            <input type="password" name="password" placeholder="Digite a sua senha">
+
+        <div class="mb-3">
+            <i class="bi bi-lock home-icon"></i>
+            <label for="password" class="form-label fw-bold">Senha:</label>
+            <input type="password" class="form-control" id="password" name="password"
+                   placeholder="Digite a sua senha" required>
         </div>
-        <input type="submit" value="Entrar">
+
+        <button type="submit" class="btn btn-brand mb-3">Entrar</button>
+
         <p>Não tem uma conta? <a href="/register">Criar Conta</a></p>
     </form>
 </div>

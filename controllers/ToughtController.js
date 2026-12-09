@@ -13,9 +13,9 @@ module.exports = class ToughtsController {
         }
         
         if(req.query.order === 'old') {
-            order = 'ASC'
+            order = 'ASC';
         } else {
-            order = 'DESC'
+            order = 'DESC';
         }
 
         const toughtsData = await Tought.findAll({
@@ -49,10 +49,10 @@ module.exports = class ToughtsController {
 
         //check if user exists
         if(!user) {
-            res.redirect('/login');
+            return res.redirect('/login');
         }
 
-        //Trasnforma os dados resgatados em um array apenas com os pensamentos
+        //Transforma os dados resgatados em um array apenas com os pensamentos
         const toughts = user.Toughts.map((result) => result.dataValues);
         
         let emptyToughts = false;
@@ -71,6 +71,14 @@ module.exports = class ToughtsController {
         const tought = {
             title: req.body.title,
             UserId: req.session.userid
+        }
+
+        if(tought.title.trim() === '') {
+            req.flash('message', 'Escreva um pensamento para publicá-lo!');
+            req.session.save(() => {
+                res.redirect('/toughts/dashboard');
+            })
+            return;
         }
 
         try {

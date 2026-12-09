@@ -1,40 +1,58 @@
-<div class="home-header">
+<section class="col-lg-8 mx-auto text-center mb-4">
     {{#if search}}
-        <h1>Você está buscando por <span>{{search}}</span></h1>
+        <h1 class="mb-3">Você está buscando por <span class="text-brand">{{search}}</span></h1>
         {{#if toughtsQty}}
-            <p>Foram encontrados <span>{{toughtsQty}} Pensamento(s)</span></p>
+            <p>Foram encontrados <span class="text-brand">{{toughtsQty}} Pensamento(s)</span></p>
         {{else}}
-            <p>Nenhum pensamento foi encontrado para o termo <span>{{search}}</span></p>
+            <p>Nenhum pensamento foi encontrado para o termo <span class="text-brand">{{search}}</span></p>
         {{/if}}
     {{else}}
-        <h1>Conheça algum dos nossos <span>Pensamentos</span></h1>
+        <h1 class="mb-3">Conheça algum dos nossos <span class="text-brand">Pensamentos</span></h1>
     {{/if}}
-    <form action="/" method="GET">
-        <input type="text" name="search" placeholder="Está buscando por algo?">
-        <input type="submit" class="btn" value="Buscar">
+
+    <form action="/toughts" method="GET" class="mb-3">
+        <div class="input-group">
+            <input type="text" class="form-control" name="search" placeholder="Está buscando por algo?" aria-label="Buscar pensamentos">
+            <button type="submit" class="btn btn-brand">
+                <i class="bi bi-search me-1"></i>Buscar
+            </button>
+        </div>
     </form>
-    <div class="order-container">
-        <span>Ordenar por:</span>
+
+    <div class="d-flex justify-content-center align-items-center gap-2">
+        <span class="fw-bold">Ordenar por:</span>
         <form action="" method="GET">
             <input type="hidden" name="search" value="{{this.search}}">
             <input type="hidden" name="order" value="new">
-            <button type="submit"><i class="bi bi-arrow-up"></i></button>
+            <button type="submit" class="btn btn-link p-1" aria-label="Mais novos primeiro">
+                <i class="bi bi-arrow-up"></i>
+            </button>
         </form>
         <form action="" method="GET">
             <input type="hidden" name="search" value="{{this.search}}">
             <input type="hidden" name="order" value="old">
-            <button type="submit"><i class="bi bi-arrow-down"></i></button>
+            <button type="submit" class="btn btn-link p-1" aria-label="Mais antigos primeiro">
+                <i class="bi bi-arrow-down"></i>
+            </button>
         </form>
-        <a href="/">Limpar</a>
+        <a href="/toughts">Limpar</a>
     </div>
-</div>
-<div class="toughts-container">
+</section>
+
+<section class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
     {{#each toughtsRight}}
-        <figure>
-            <blockquote>
-                "{{this.title}}"
-            </blockquote>
-            <figcaption>por <span>{{this.User.name}}</span></figcaption>
-        </figure>
+        <div class="col">
+            <figure class="card h-100 mb-0">
+                <div class="card-body d-flex flex-column">
+                    <blockquote class="fst-italic fs-5 mb-3">
+                        "{{this.title}}"
+                    </blockquote>
+                    <figcaption class="mt-auto small">
+                        por <span class="text-brand">{{this.User.name}}</span>
+                        <i class="bi bi-person home-icon"></i>
+                    </figcaption>
+                </div>
+            </figure>
+        </div>
     {{/each}}
-</div>
+</section>

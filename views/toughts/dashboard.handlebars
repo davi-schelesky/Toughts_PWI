@@ -1,24 +1,33 @@
-<div class="dashboard">
-    <div class="title-container">
-        <h2>Dashboard</h2>
-        <a href="/toughts/add" class="btn">Criar Pensamento</a>
+<section class="col-lg-8 mx-auto">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <h2 class="auth-title mb-0">Dashboard</h2>
+        <a href="/toughts/add" class="btn btn-brand">
+            <i class="bi bi-plus-lg me-1"></i>Criar Pensamento
+        </a>
     </div>
-    <h3>Seus Pensamentos:</h3>
-    <ul>
+
+    <h3 class="h5 mb-3">Seus Pensamentos:</h3>
+
+    <ul class="list-group list-group-flush mb-3">
         {{#each toughts}}
-            <li>
-                <span class="label">{{this.title}}</span>
-                <span class="actions">
-                    <a href="/toughts/edit/{{this.id}}" class="btn">Editar</a>
+            <li class="list-group-item d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 px-0">
+                <span class="fw-bold text-brand">{{this.title}}</span>
+                <div class="d-flex gap-2">
+                    <a href="/toughts/edit/{{this.id}}" class="btn btn-outline-light btn-sm">
+                        <i class="bi bi-pencil me-1"></i>Editar
+                    </a>
                     <form action="/toughts/remove" method="POST">
                         <input type="hidden" name="id" value="{{this.id}}">
-                        <input type="submit" class="btn" value="Excluir">
+                        <button type="submit" class="btn btn-outline-light btn-sm">
+                            <i class="bi bi-trash me-1"></i>Excluir
+                        </button>
                     </form>
-                </span>
+                </div>
             </li>
         {{/each}}
     </ul>
+
     {{#if emptyToughts}}
-        <p>Você ainda não tem pensamentos, <span>comece já!</span></p>
+        <p>Você ainda não tem pensamentos, <span class="text-brand">comece já!</span></p>
     {{/if}}
-</div>
+</section>

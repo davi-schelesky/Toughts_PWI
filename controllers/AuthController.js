@@ -30,7 +30,7 @@ module.exports = class AuthController {
         req.session.userid = user.id;
         req.flash('message', 'Login realizado com sucesso!');
         req.session.save(() => {
-            res.redirect('/');
+            res.redirect('/toughts');
         })
     }
 
@@ -79,7 +79,7 @@ module.exports = class AuthController {
             req.flash('message', 'Cadastro realizado com sucesso');
 
             req.session.save(() => {
-                res.redirect('/');
+                res.redirect('/toughts');
             })
         } catch(error) {
             console.log(`Erro ao registrar usuário no banco, erro: ${error}`);
@@ -88,6 +88,6 @@ module.exports = class AuthController {
 
     static logout(req, res) {
         req.session.destroy();
-        res.redirect('/login');
+        res.redirect('/');
     }
 }

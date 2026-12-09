@@ -64,7 +64,9 @@ app.use((req, res, next) => {
 app.use('/toughts', toughtsRoutes);
 app.use('/', authRoutes);
 
-app.get('/', ToughtsController.showToughts);
+app.get('/', (req, res) => {
+    res.render('capa.handlebars');
+});
 
 conn.sync().then(() => {
     app.listen(3000, () => {

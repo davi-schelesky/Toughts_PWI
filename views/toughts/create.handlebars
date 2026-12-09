@@ -1,11 +1,17 @@
-<div class="tought-form-container">
-    <a href="/toughts/dashboard">Voltar</a>
-    <h1>Criando um pensamento:</h1>
+<div class="col-md-8 col-lg-5 mx-auto">
+    <a href="/toughts/dashboard" class="d-inline-block mb-3">
+        <i class="bi bi-arrow-left me-1"></i>Voltar
+    </a>
+
+    <h1 class="auth-title h2 mb-4">Criando um pensamento:</h1>
+
     <form action="/toughts/add" method="POST">
-        <div class="form-control">
-            <label for="title">Pensamento:</label>
-            <input type="text" name="title" placeholder="Digite o seu pensamento">
+        <div class="mb-3">
+            <label for="title" class="form-label fw-bold">Pensamento:</label>
+            <input type="text" class="form-control" id="title" name="title"
+                   placeholder="Digite o seu pensamento" required>
         </div>
-        <input type="submit" value="Criar Pensamento">
+
+        <button type="submit" class="btn btn-brand">Criar Pensamento</button>
     </form>
 </div>
