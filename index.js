@@ -68,8 +68,10 @@ app.get('/', (req, res) => {
     res.render('capa.handlebars');
 });
 
+const PORT = process.env.PORT;
+
 conn.sync().then(() => {
-    app.listen(3000, () => {
-        console.log("Server rodando na porta 3000!");
+    app.listen(PORT || 3000, () => {
+        console.log(`Server rodando na porta ${PORT || 3000}`);
     })
 }). catch ((error) => console.log(`Não foi possível conectar ao banco, erro: ${error}`));
