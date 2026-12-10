@@ -1,7 +1,8 @@
+const sequelize = require('../db/conn');
 const Tought = require('../models/Tought')
 const User = require('../models/User')
 
-const { Op } = require('sequelize')
+const { Op, fn, col } = require('sequelize')
 
 module.exports = class ToughtsController {
     static async showToughts (req, res) {
@@ -9,7 +10,7 @@ module.exports = class ToughtsController {
         let order = 'DESC';
 
         if(req.query.search && req.query.search.trim() != '') {
-            search = req.query.search;
+            search = req.query.search.trim().toLowerCase();
         }
         
         if(req.query.order === 'old') {
@@ -21,7 +22,11 @@ module.exports = class ToughtsController {
         const toughtsData = await Tought.findAll({
                 include: User,
                 where: {
-                    title: { [Op.like]: `%${search}%`},
+                    title: sequelize.where(
+                        fn('LOWER', col('Tought.title')),
+                        'LIKE',
+                        `%${search}%`
+                    ),
                 },
                 order: [['createdAt', order]]
             })
@@ -121,6 +126,14 @@ module.exports = class ToughtsController {
 
         const tought = {
             title: req.body.title,
+        }
+
+        if(tought.title.trim() === '') {
+            req.flash('message', 'Escreva um pensamento para atualizá-lo!');
+            req.session.save(() => {
+                res.redirect('/toughts/dashboard');
+            })
+            return;
         }
 
         try {
