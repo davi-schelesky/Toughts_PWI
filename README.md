@@ -62,7 +62,7 @@ DATABASE_URL=sua_url_do_postgresql
 PORT=3000
 ```
 
-> **Nota:** Para execução local sem PostgreSQL hospedado, o projeto também conta com suporte ao SQLite (`storage/*.sqlite`), conforme a configuração do arquivo `db/conn.js`.
+> **Nota:** Para execução local sem PostgreSQL hospedado, o projeto também conta com suporte ao SQLite (`storage/*.sqlite`), conforme a configuração do arquivo `db/conn.js`, logo não crie a variável DATABASE_URL para rodar o projeto localmente.
 
 ## 🚀 Como executar localmente
 
