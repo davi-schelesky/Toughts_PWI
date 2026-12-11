@@ -136,6 +136,13 @@
     color: #fff;
 }
 
+/* Garante que as setas do carrossel fiquem brancas */
+#carouselExample .carousel-control-prev-icon,
+#carouselExample .carousel-control-next-icon {
+    filter: brightness(0) invert(1) !important;
+}
+
+
 .animacao {
     opacity: 0;
     transform: translateX(-90vw);
