@@ -1,12 +1,12 @@
 <section class="capa d-flex flex-column justify-content-center">
     <div class="row align-items-center g-4">
         <div class="col-lg-7 text-center text-lg-start">
-            <h1 class="display-5 fw-bold text-brand mb-3">Compartilhe seus pensamentos!</h1>
-            <p class="lead mb-4">
+            <h1 class="display-5 fw-bold text-brand mb-3 titulo-capa">Compartilhe seus pensamentos!</h1>
+            <p class="lead mb-4 texto-capa">
                 No Toughts, você pode expressar suas ideias, ler o que outras pessoas pensam
                 e se inspirar sob diferentes perspectivas
             </p>
-            <a href="/toughts" class="btn btn-brand-solid btn-lg">
+            <a href="/toughts" class="btn btn-brand-solid btn-lg btn-titulo-capa">
                 <i class="bi bi-compass me-2"></i>Explorar pensamentos
             </a>
         </div>
@@ -15,7 +15,7 @@
         </div>
     </div>
 
-    <div class="row row-cols-1 row-cols-md-3 g-3 mt-4">
+    <div class="row row-cols-1 row-cols-md-3 g-3 mt-4 mb-4">
         <div class="col">
             <div class="card card-capa h-100 text-center">
                 <div class="card-body p-4">
@@ -42,6 +42,55 @@
                     <p class="mb-0 text-body-primary">Descubra novas ideias e perspectivas</p>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <div class="mt-5 mb-5">
+        <div class="animacao-pai card p-4 card-bg">
+            <h2 class="auth-title h1 fw-bold mb-4 animacao">O que é o Toughts?</h2>
+            <p class="lead mb-0 animacao">
+                O Toughts é uma plataforma web criada para reunir reflexões, opiniões e
+                insights do dia a dia em um ambiente simples, rápido e organizado. Aqui, cada usuário tem o
+                seu próprio espaço para publicar o que está pensando, acompanhar o feed público da
+                comunidade, pesquisar por assuntos específicos e ordenar as publicações entre as mais
+                recentes ou as mais antigas. Crie sua conta gratuitamente!
+            </p>
+        </div>
+    </div>
+
+    <!---No celular só aparecem as fotos--->
+    <div class="d-md-none card p-4 animacao-pai">
+        <h1 class="auth-title h2 fw-bold mb-4 animacao">Veja algumas fotos do site</h1>
+        <div class="text-center col-12 col-md-6">
+            <img src="/img/fotoProjetoMobile1.jpeg" class="animacao img-fluid rounded mb-3 border border-secondary" alt="Tela inicial do Toughts com a lista de pensamentos">
+            <img src="/img/fotoProjetoMobile2.jpeg" class="animacao img-fluid rounded mb-3 border border-secondary" alt="Dashboard do usuário no Toughts">
+            <img src="/img/fotoProjetoMobile3.jpeg" class="animacao img-fluid rounded border border-secondary" alt="Formulário para criar um pensamento">
+        </div>
+    </div>
+
+    <!---No computador aparece o carrossel--->
+    <div class="d-none d-md-block animacao-pai">
+        <h1 class="h1 fw-bold mb-4 animacao auth-title">Veja algumas fotos do site</h1>
+        <div id="carouselExample" class="carousel slide border border-secondary rounded p-1 animacao">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="/img/fotoProjeto1.png" class="d-block w-100" alt="Tela inicial do Toughts com a lista de pensamentos">
+                </div>
+                <div class="carousel-item">
+                    <img src="/img/fotoProjeto2.png" class="d-block w-100" alt="Dashboard do usuário no Toughts">
+                </div>
+                <div class="carousel-item">
+                    <img src="/img/fotoProjeto3.png" class="d-block w-100" alt="Formulário para criar um pensamento">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
         </div>
     </div>
 </section>

@@ -7,7 +7,7 @@
             <p>Nenhum pensamento foi encontrado para o termo <span class="text-brand">{{search}}</span></p>
         {{/if}}
     {{else}}
-        <h1 class="mb-3">Conheça algum dos nossos <span class="text-brand">Pensamentos</span></h1>
+        <h1 class="mb-3">Conheça alguns dos nossos <span class="text-brand">Pensamentos</span></h1>
     {{/if}}
 
     <form action="/toughts" method="GET" class="mb-3">
@@ -42,7 +42,7 @@
 <section class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
     {{#each toughtsRight}}
         <div class="col">
-            <figure class="card h-100 mb-0">
+            <figure class="cards-toughts card h-100 mb-0">
                 <div class="card-body d-flex flex-column">
                     <blockquote class="fst-italic fs-5 mb-3">
                         "{{this.title}}"

@@ -16,7 +16,7 @@ Aplicação web desenvolvida em Node.js onde usuários podem criar conta, fazer 
 ## 🛠️ Tecnologias Utilizadas
 
 - **Back-end:** Node.js, Express (`^5.3.0`), `express-session`, `session-file-store`, `express-flash`, `bcryptjs`, `dotenv`
-- **Front-end / Views:** Handlebars (`express-handlebars`), HTML, CSS / Bootstrap e Bootstrap Icons
+- **Front-end / Views:** Handlebars (`express-handlebars`), HTML, CSS / Bootstrap, Bootstrap Icons, JavaScript e a biblioteca GSAP para animações da página.
 - **Banco de Dados e ORM:** Sequelize (`^6.37.8`), PostgreSQL (`pg`, `pg-hstore`) e SQLite (`sqlite3`)
 - **Desenvolvimento:** `nodemon`
 

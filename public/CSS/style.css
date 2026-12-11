@@ -1,6 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
 
-/* ---------- Identidade visual (sobrescreve variáveis do Bootstrap) ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*---Identidade visual (sobrescreve variáveis do Bootstrap)---*/
 :root {
     --brand: #f6982d;
     --brand-rgb: 246, 152, 45;
@@ -13,7 +19,7 @@
     --bs-link-hover-color-rgb: 255, 255, 255;
 }
 
-/* ---------- Utilitários próprios ---------- */
+/*---Utilitários próprios---*/
 .text-brand {
     color: var(--brand);
 }
@@ -37,7 +43,7 @@
     box-shadow: 0 0 0 .25rem rgba(246, 152, 45, .25);
 }
 
-/* ---------- Navbar ---------- */
+/*---Navbar---*/
 .navbar {
     --bs-navbar-color: #fff;
     --bs-navbar-hover-color: var(--brand);
@@ -51,10 +57,15 @@
     transition: color .5s;
 }
 
-/* ---------- Cards da home ---------- */
+/*---Cards da home---*/
 .card {
     --bs-card-bg: #2b2b2b;
     --bs-card-border-color: #333;
+    transition: ease .5s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
 }
 
 .home-icon {
@@ -62,12 +73,17 @@
     color: var(--brand);
 }
 
-/* ---------- Footer ---------- */
-footer {
-    border-top: 1px solid var(--brand);
+/*---Footer---*/
+.footer-brand {
+    background-color: #2b2b2b;
+    border-top: 2px solid rgba(var(--brand-rgb), .25);
 }
 
-/* ---------- Títulos com borda lateral (login, register, dashboard, forms) ---------- */
+.footer-logo {
+    max-height: 60px;
+}
+
+/*---Títulos com borda lateral (login, register, etc)---*/
 .auth-title {
     border-left: 4px solid var(--brand);
     padding: .3em .6em;
@@ -78,7 +94,7 @@ footer {
     background-color: transparent;
 }
 
-/* ---------- Botão preenchido ---------- */
+/*---Botão preenchido---*/
 .btn-brand-solid {
     --bs-btn-color: #222;
     --bs-btn-bg: var(--brand);
@@ -93,7 +109,7 @@ footer {
     font-weight: bold;
 }
 
-/* ---------- Capa ---------- */
+/*---Capa---*/
 .capa {
     min-height: 70vh;
 }
@@ -118,4 +134,9 @@ footer {
 .capa-icon {
     font-size: 2.5rem;
     color: #fff;
+}
+
+.animacao {
+    opacity: 0;
+    transform: translateX(-90vw);
 }

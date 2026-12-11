@@ -19,6 +19,7 @@
     <!--CSS próprio (colocado depois do Bootstrap, para poder sobrescrever)-->
     <link rel="stylesheet" href="/CSS/style.css">
 </head>
+
 <body class="d-flex flex-column min-vh-100">
     <header>
         <nav class="navbar navbar-expand-lg">
@@ -64,7 +65,7 @@
         </nav>
     </header>
 
-    <main class="container flex-grow-1 py-4">
+    <main class="container flex-grow-1 py-4 min-vh-100">
         {{#if messages.message}}
             <div class="alert alert-info alert-dismissible fade show" role="alert">
                 {{messages.message}}
@@ -74,9 +75,38 @@
         {{{body}}}
     </main>
 
-    <footer class="py-3 mt-auto">
-        <div class="container text-center text-muted">
-            <p class="mb-0"><span class="fw-semibold">Toughts</span> &copy; 2026</p>
+    <footer class="footer-brand mt-auto py-4">
+        <div class="container">
+            <div class="row g-4 text-center text-md-start align-items-start">
+
+                <div class="col-12 col-md-4 d-flex flex-column align-items-center align-items-md-start">
+                    <img src="/img/toughts_logo.png" alt="Logo do Toughts" class="footer-logo mb-3">
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="mb-2"><i class="bi bi-telephone text-brand me-2"></i>19-99999-9999</li>
+                        <li class="mb-2"><i class="bi bi-envelope text-brand me-2"></i>toughts@gmail.com</li>
+                        <li><i class="bi bi-code-slash text-brand me-2"></i>Desenvolvido por Davi Schelesky</li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-md-4 d-flex align-items-center justify-content-center order-3 order-md-2">
+                    <p class="mb-0"><span class="fw-semibold text-brand">Toughts</span> &copy; 2026</p>
+                </div>
+
+                <div class="col-12 col-md-4 order-2 order-md-3 d-flex flex-column align-items-center align-items-md-end">
+                    <h5 class="h6 text-brand fw-bold mb-3">Links úteis</h5>
+                    <ul class="list-unstyled mb-0 d-flex flex-column gap-2 text-md-end">
+                        <li><a href="/toughts">Pensamentos</a></li>
+                        {{#if session.userid}}
+                            <li><a href="/toughts/dashboard">Dashboard</a></li>
+                            <li><a href="/logout">Sair</a></li>
+                        {{else}}
+                            <li><a href="/login">Entrar</a></li>
+                            <li><a href="/register">Criar Conta</a></li>
+                        {{/if}}
+                    </ul>
+                </div>
+
+            </div>
         </div>
     </footer>
 
@@ -85,5 +115,14 @@
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
         crossorigin="anonymous"></script>
+
+    <!---JS do GSAP--->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+
+    <!---JS próprio--->
+    <script src="/JS/capa.js"></script>
+    <script src="/JS/animEntrada.js"></script>
+
 </body>
 </html>
